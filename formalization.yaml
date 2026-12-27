@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: The large-alphabet limit for mean edit distance
+  description: For independent uniform words of equal length on an alphabet of size $q\ge 2$, let $\alpha_q$ be the limit of their mean unit-cost edit distance divided by the length. Then $q(1-\alpha_q)$ tends to a finite constant $\kappa$ as $q$ grows. The comparison includes $3.360893325\le\kappa\le 57/(50\log(4/3))<3.962708$. Each edit is a single insertion, deletion or substitution at an arbitrary position.
+  authors:
+  - Jiarui Xu
+  responsible_maintainers:
+  - Jiarui Xu
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  msc2020:
+  - 60C05
+  - 68R15
+sources:
+- title: The large-alphabet limit for mean edit distance
+  id: https://doi.org/10.5281/zenodo.25617254
+  type: paper
+  authors:
+  - Jiarui Xu
+  relationship: formalizes
+  location: Section 1, Theorems 1.1 and 1.2
+  note: The preprint and the original Lean development were released together on Zenodo.
+- title: Computable Bounds and Monte Carlo Estimates of the Expected Edit Distance
+  id: https://doi.org/10.3390/info17070685
+  authors:
+  - Gianfranco Bilardi
+  - Michele Schimd
+  location: Section 7
+  type: paper
+  relationship: background
+  note: Source of the question about existence of the scaled limit and the proposed interval.
+related_formalizations:
+- id: https://zenodo.org/records/25617254/files/supplement.zip
+  relationship: adapts
+  note: The original Lean supplement to the same preprint. The present project uses explicit Lean modules and separates the statement from the proofs for Comparator.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: 'OpenAI Codex assisted with proof development, formal and computational verification, literature review, and manuscript preparation.'
+  notes: The same tool converted the Lean modules, prepared the comparison files, adjusted the proof of Book.init and derived paper_interval from the original estimates. The original supplement identifies the tool without specifying a model version.
+review:
+  status: self-assessed
+  notes: The following account concerns the original preprint. The author formulated the research questions, organized the project, and evaluated AI-assisted checks. The author reviewed the final manuscript and takes full responsibility for the work. For this adaptation, OpenAI Codex ran a local build of all project modules with Lean 4.36.0 and checked the three target types and their axiom dependencies. No separate human review of the adaptation or independent replication is claimed.
+status:
+  scope: The comparison starts with unrestricted single-symbol edits. It covers the large-alphabet limit after the length limit, the rational interval and its logarithmic refinement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Words.BS.explicit_edit_distance
+    file: Solution/StatementBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Words.BS.Lift.explicit_interval
+    file: Solution/LFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Words.BS.Lift.paper_interval
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+fidelity:
+  divergences: The additional declaration paper_interval presents the two comparisons from the numerical theorem together, including the intermediate logarithmic upper bound. It uses the same edit operations and limits as the paper.
